@@ -43,7 +43,7 @@
       "fileCount": 10,
       "treeSha256": "ad64843b3fea969b5814305d1d110731779d1ac89c3028c1f90947830c451b99",
       "localModule": "github.com/HarshDeshmukh26/Providers/third_party/go/openai-model-provider",
-      "localTreeSha256": "b9b46ec6165cd5c0fc3d13b736ec4a4dd0369a1fd4ed1320a0f3fb5b54984507"
+      "localTreeSha256": "033ae12a8877c547fa2331e1c763303d27c6772067b91e995d4b8674cdc8238d"
     },
     {
       "module": "github.com/obot-platform/oauth2-proxy/v7",

@@ -15,7 +15,7 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:               apiKey,
-		PersonalAPIKeyHeader: "X-Obot-FRAGAI_DEEPSEEK_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader: "X-FragAI-FRAGAI_DEEPSEEK_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              "https://api.deepseek.com/v1",
 		RewriteModelsFn:      proxy.RewriteAllModelsWithUsage("llm"),

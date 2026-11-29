@@ -5,13 +5,13 @@ source /sources.lock.env
 kind=${1:?Specify community or enterprise}
 case "$kind" in
     community)
-        source_dir=/obot-providers/providers
+        source_dir=/fragai-providers/providers
         registry=providers
         envrc=providers
         revision=$COMMUNITY_SOURCE_REVISION
         ;;
     enterprise)
-        source_dir=/obot-providers/enterprise-providers
+        source_dir=/fragai-providers/enterprise-providers
         registry=enterprise-providers
         envrc=enterprise
         revision=$ENTERPRISE_SOURCE_REVISION
@@ -25,13 +25,13 @@ cd "$source_dir"
 sed -i 's/\r$//' scripts/build.sh
 bash scripts/build.sh
 
-destination="/package/obot-providers/$registry"
+destination="/package/fragai-providers/$registry"
 mkdir -p "$destination" /package/etc/ssl/certs /package/tmp /package/licenses
 chmod 1777 /package/tmp
 cp /etc/ssl/certs/ca-certificates.crt /package/etc/ssl/certs/
 cp LICENSE "/package/licenses/$kind-LICENSE"
 cp /sources.lock.env /package/licenses/sources.lock.env
-dependency_sources=/obot-providers/third_party/go
+dependency_sources=/fragai-providers/third_party/go
 cp "$dependency_sources/sources.lock.json" /package/licenses/go-sources.lock.json
 for module in "$dependency_sources"/*/LICENSE; do
     cp "$module" "/package/licenses/$(basename "$(dirname "$module")")-LICENSE"
@@ -53,6 +53,6 @@ case "${COMPRESS_BINARIES:-true}" in
     *) echo 'COMPRESS_BINARIES must be true or false' >&2; exit 1 ;;
 esac
 
-printf 'export FRAGAI_SERVER_PROVIDER_REGISTRIES="/obot-providers/%s"\nexport FRAGAI_SERVER_VERSIONS="github.com/HarshDeshmukh26/Providers/%s=%s"\n' \
+printf 'export FRAGAI_SERVER_PROVIDER_REGISTRIES="/fragai-providers/%s"\nexport FRAGAI_SERVER_VERSIONS="github.com/HarshDeshmukh26/Providers/%s=%s"\n' \
     "$registry" "$kind" "$revision" \
-    > "/package/obot-providers/.envrc.providers.$envrc"
+    > "/package/fragai-providers/.envrc.providers.$envrc"

@@ -23,7 +23,7 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:                apiKey,
-		PersonalAPIKeyHeader:  "X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader:  "X-FragAI-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY",
 		ListenPort:            port,
 		BaseURL:               "https://api.openai.com/v1",
 		RewriteModelsFn:       proxy.DefaultRewriteModelsResponse,

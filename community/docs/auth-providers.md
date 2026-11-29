@@ -15,7 +15,7 @@ Example from the GitHub auth provider:
 
 ```
 ...
-Metadata: envVars: FRAGAI_GITHUB_AUTH_PROVIDER_CLIENT_ID,FRAGAI_GITHUB_AUTH_PROVIDER_CLIENT_SECRET,OBOT_AUTH_PROVIDER_COOKIE_SECRET,FRAGAI_AUTH_PROVIDER_EMAIL_DOMAINS
+Metadata: envVars: FRAGAI_GITHUB_AUTH_PROVIDER_CLIENT_ID,FRAGAI_GITHUB_AUTH_PROVIDER_CLIENT_SECRET,FRAGAI_AUTH_PROVIDER_COOKIE_SECRET,FRAGAI_AUTH_PROVIDER_EMAIL_DOMAINS
 Metadata: optionalEnvVars: FRAGAI_GITHUB_AUTH_PROVIDER_TEAMS,FRAGAI_GITHUB_AUTH_PROVIDER_ORG,FRAGAI_GITHUB_AUTH_PROVIDER_REPO,FRAGAI_GITHUB_AUTH_PROVIDER_TOKEN,FRAGAI_GITHUB_AUTH_PROVIDER_ALLOW_USERS
 ...
 ```
@@ -28,8 +28,8 @@ OAuth2 authorization code flow.
 #### Token Cookie
 
 The auth provider must store the token in a cookie called `obot_access_token`.
-This cookie should be set as `Secure` only if the `OBOT_SERVER_PUBLIC_URL` environment variable starts with `https://`.
-The cookie should be encrypted using the `OBOT_AUTH_PROVIDER_COOKIE_SECRET` environment variable.
+This cookie should be set as `Secure` only if the `FRAGAI_SERVER_PUBLIC_URL` environment variable starts with `https://`.
+The cookie should be encrypted using the `FRAGAI_AUTH_PROVIDER_COOKIE_SECRET` environment variable.
 
 #### URL Paths
 

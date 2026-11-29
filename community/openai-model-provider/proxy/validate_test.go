@@ -10,6 +10,28 @@ import (
 	"testing"
 )
 
+func TestProxyDirectorKeepsProviderCredentialHeadersInternal(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", nil)
+	req.Header.Set("X-FragAI-FRAGAI_GROQ_MODEL_PROVIDER_API_KEY", "synthetic-key")
+	req.Header.Set("X-Obot-Old-Provider-Key", "synthetic-old-key")
+	req.Header.Set("Content-Type", "application/json")
+	cfg := &Config{
+		BaseURL:              "https://models.example.test/v1",
+		PersonalAPIKeyHeader: "X-FragAI-FRAGAI_GROQ_MODEL_PROVIDER_API_KEY",
+	}
+	if err := cfg.EnsureURL(); err != nil {
+		t.Fatal(err)
+	}
+
+	(&server{cfg: cfg}).proxyDirector(req)
+	if req.Header.Get("Authorization") != "Bearer synthetic-key" || req.Header.Get("Content-Type") != "application/json" {
+		t.Fatal("the provider key or content type was not forwarded as expected")
+	}
+	if req.Header.Get(cfg.PersonalAPIKeyHeader) != "" || req.Header.Get("X-Obot-Old-Provider-Key") != "" {
+		t.Fatal("provider credential headers must stay inside the daemon")
+	}
+}
+
 func captureLogOutput(t *testing.T, fn func()) string {
 	t.Helper()
 

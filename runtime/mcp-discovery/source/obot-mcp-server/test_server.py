@@ -12,6 +12,7 @@ from fastmcp.server.elicitation import (
 from mcp.types import ElicitResult
 
 from obot_mcp.client import ObotClient
+from obot_mcp.config import Config
 from obot_mcp.server import (
     _build_elicitation_model,
     _extract_configuration_requirements,
@@ -32,6 +33,15 @@ from obot_mcp.server import (
 # The @mcp.tool() decorator wraps the function into a FunctionTool object.
 # Access the underlying async function via .fn for direct testing.
 obot_connect_to_mcp_server = obot_connect_to_mcp_server_tool.fn
+
+
+def test_platform_url_setting(monkeypatch):
+    monkeypatch.delenv("FRAGAI_URL", raising=False)
+    monkeypatch.setenv("OBOT_URL", "http://pinned-platform:8080/")
+    assert Config().obot_server_url == "http://pinned-platform:8080"
+
+    monkeypatch.setenv("FRAGAI_URL", "http://fragai:8080/")
+    assert Config().obot_server_url == "http://fragai:8080"
 
 
 # --- Test _extract_configuration_requirements ---

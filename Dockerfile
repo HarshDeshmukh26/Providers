@@ -12,8 +12,8 @@ FROM base AS community-build
 ARG TARGETOS
 ARG TARGETARCH
 ARG COMPRESS_BINARIES=true
-COPY third_party/go/ /obot-providers/third_party/go/
-COPY community/ /obot-providers/providers/
+COPY third_party/go/ /fragai-providers/third_party/go/
+COPY community/ /fragai-providers/providers/
 RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
@@ -23,8 +23,8 @@ FROM base AS enterprise-build
 ARG TARGETOS
 ARG TARGETARCH
 ARG COMPRESS_BINARIES=true
-COPY third_party/go/ /obot-providers/third_party/go/
-COPY enterprise/ /obot-providers/enterprise-providers/
+COPY third_party/go/ /fragai-providers/third_party/go/
+COPY enterprise/ /fragai-providers/enterprise-providers/
 RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
@@ -65,7 +65,7 @@ LABEL org.opencontainers.image.source="https://github.com/HarshDeshmukh26/Provid
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.title="FragAI providers"
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-WORKDIR /obot-providers/providers
+WORKDIR /fragai-providers/providers
 COPY --from=community-build /package/ /
 
 FROM scratch AS enterprise-providers
@@ -75,7 +75,7 @@ LABEL org.opencontainers.image.source="https://github.com/HarshDeshmukh26/Provid
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="FragAI enterprise providers"
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-WORKDIR /obot-providers/enterprise-providers
+WORKDIR /fragai-providers/enterprise-providers
 COPY --from=enterprise-build /package/ /
 
 FROM scratch AS encryption-bins
@@ -85,5 +85,5 @@ LABEL org.opencontainers.image.source="https://github.com/HarshDeshmukh26/Provid
       org.opencontainers.image.licenses="Apache-2.0 AND MIT" \
       org.opencontainers.image.title="FragAI encryption providers"
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-WORKDIR /obot-providers
+WORKDIR /fragai-providers
 COPY --from=encryption-build /package/ /

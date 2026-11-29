@@ -19,8 +19,9 @@ and this package does not assign a new open-source licence to upstream source.
   remain selected by the original `uv.lock`.
 - `python main.py`, working directory `/app`, port 8080, `/mcp` streamable HTTP
   and `/healthz`; the original runtime user is retained for parity.
-- `OBOT_URL` remains the API base setting. Each incoming request forwards its
-  own Authorization header. No platform credential is embedded in the image.
+- Step 3B reads the API base from `FRAGAI_URL`. The packaged server also
+  accepts `OBOT_URL` from earlier platform builds. Each request forwards its
+  own Authorization header.
 - All four `obot_` tool names, input/output schemas, result/status fields,
   connected-server filtering, ranked search, configuration elicitation and
   OAuth metadata are retained. These identifiers are compatibility interfaces,
