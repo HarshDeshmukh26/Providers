@@ -9,9 +9,9 @@ import (
 
 func main() {
 	cfg := &proxy.Config{
-		APIKey:          os.Getenv("OBOT_GENERIC_RESPONSES_MODEL_PROVIDER_API_KEY"), // optional
+		APIKey:          os.Getenv("FRAGAI_GENERIC_RESPONSES_MODEL_PROVIDER_API_KEY"), // optional
 		ListenPort:      os.Getenv("PORT"),
-		BaseURL:         os.Getenv("OBOT_GENERIC_RESPONSES_MODEL_PROVIDER_BASE_URL"),
+		BaseURL:         os.Getenv("FRAGAI_GENERIC_RESPONSES_MODEL_PROVIDER_BASE_URL"),
 		RewriteModelsFn: proxy.RewriteAllModelsWithUsage("llm"),
 		Name:            "Generic Responses",
 	}

@@ -16,7 +16,7 @@ else
     echo "No build script found in ${REPO}"
 fi
 
-OBOT_SERVER_VERSIONS="$(
+FRAGAI_SERVER_VERSIONS="$(
     cat <<VERSIONS
 ${REPO}=$(cd /obot-providers/enterprise-providers && git rev-parse --short HEAD)
 VERSIONS
@@ -24,6 +24,6 @@ VERSIONS
 
 cd /obot-providers
 cat <<EOF >.envrc.providers.enterprise
-export OBOT_SERVER_PROVIDER_REGISTRIES="/obot-providers/enterprise-providers"
-export OBOT_SERVER_VERSIONS="${OBOT_SERVER_VERSIONS}"
+export FRAGAI_SERVER_PROVIDER_REGISTRIES="/obot-providers/enterprise-providers"
+export FRAGAI_SERVER_VERSIONS="${FRAGAI_SERVER_VERSIONS}"
 EOF

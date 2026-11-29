@@ -31,43 +31,43 @@ func main() {
 }
 
 func mainErr(ctx context.Context, isValidate bool) error {
-	endpoint := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT")
+	endpoint := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT")
 	if endpoint == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT not found")
 	}
 	endpoint = strings.TrimRight(endpoint, "/")
 	if err := azurecommon.ValidateEndpoint(endpoint); err != nil {
-		return fmt.Errorf("invalid OBOT_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT: %w", err)
+		return fmt.Errorf("invalid FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT: %w", err)
 	}
 
-	clientID := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID")
+	clientID := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID")
 	if clientID == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID not found")
 	}
 
-	clientSecret := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET")
+	clientSecret := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET")
 	if clientSecret == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET not found")
 	}
 
-	tenantID := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID")
+	tenantID := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID")
 	if tenantID == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID not found")
 	}
 
-	subscriptionID := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID")
+	subscriptionID := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID")
 	if subscriptionID == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID not found")
 	}
 
-	resourceGroup := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP")
+	resourceGroup := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP")
 	if resourceGroup == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP not found")
 	}
 
-	resourceName := os.Getenv("OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME")
+	resourceName := os.Getenv("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME")
 	if resourceName == "" {
-		return errors.New("OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME not found")
+		return errors.New("FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME not found")
 	}
 
 	if _, err := fetchDeploymentsFromManagement(ctx, subscriptionID, resourceGroup, resourceName, tenantID, clientID, clientSecret); err != nil {

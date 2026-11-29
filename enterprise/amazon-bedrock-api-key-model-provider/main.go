@@ -30,12 +30,12 @@ func main() {
 }
 
 func mainErr(ctx context.Context, isValidate bool) error {
-	apiKey := os.Getenv("OBOT_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_API_KEY")
+	apiKey := os.Getenv("FRAGAI_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_API_KEY")
 	if apiKey == "" {
-		return errors.New("OBOT_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_API_KEY not found")
+		return errors.New("FRAGAI_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_API_KEY not found")
 	}
 
-	region := os.Getenv("OBOT_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_REGION")
+	region := os.Getenv("FRAGAI_AMAZON_BEDROCK_API_KEY_MODEL_PROVIDER_REGION")
 	if region == "" {
 		region = "us-east-1"
 	}

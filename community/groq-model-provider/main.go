@@ -8,14 +8,14 @@ import (
 )
 
 func main() {
-	apiKey := os.Getenv("OBOT_GROQ_MODEL_PROVIDER_API_KEY")
+	apiKey := os.Getenv("FRAGAI_GROQ_MODEL_PROVIDER_API_KEY")
 	if apiKey == "" {
-		fmt.Println("OBOT_GROQ_MODEL_PROVIDER_API_KEY is not set, credential must be provided on a per-request basis")
+		fmt.Println("FRAGAI_GROQ_MODEL_PROVIDER_API_KEY is not set, credential must be provided on a per-request basis")
 	}
 
 	cfg := &proxy.Config{
 		APIKey:               apiKey,
-		PersonalAPIKeyHeader: "X-Obot-OBOT_GROQ_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader: "X-Obot-FRAGAI_GROQ_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              "https://api.groq.com/openai/v1",
 		RewriteModelsFn:      proxy.RewriteAllModelsWithUsage("llm"),

@@ -19,7 +19,7 @@ var log = slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: sl
 
 func configure(ctx context.Context) (*google.Credentials, string, error) {
 	// Ensure that we have some valid credentials JSON data
-	credsJSON := os.Getenv("OBOT_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CREDENTIALS_JSON")
+	credsJSON := os.Getenv("FRAGAI_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CREDENTIALS_JSON")
 	if credsJSON == "" {
 		return nil, "", fmt.Errorf("google application credentials content is required")
 	}
@@ -39,7 +39,7 @@ func configure(ctx context.Context) (*google.Credentials, string, error) {
 	if p, ok := creds["project_id"]; ok {
 		pid = p.(string)
 	} else {
-		pid = os.Getenv("OBOT_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CLOUD_PROJECT")
+		pid = os.Getenv("FRAGAI_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CLOUD_PROJECT")
 	}
 	if pid == "" {
 		return nil, "", fmt.Errorf("google cloud project id is required")
@@ -51,7 +51,7 @@ func configure(ctx context.Context) (*google.Credentials, string, error) {
 	if l, ok := creds["location"]; ok {
 		loc = l.(string)
 	} else {
-		loc = os.Getenv("OBOT_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CLOUD_LOCATION")
+		loc = os.Getenv("FRAGAI_GEMINI_VERTEX_MODEL_PROVIDER_GOOGLE_CLOUD_LOCATION")
 	}
 	if loc == "" {
 		return nil, "", fmt.Errorf("google cloud location is required")

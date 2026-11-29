@@ -25,7 +25,7 @@ done
 
 # Retain the existing version keys for consumers of installed build metadata.
 # The owned image source/revision label records the maintained source commit.
-printf 'export OBOT_SERVER_VERSIONS="github.com/obot-platform/aws-encryption-provider=%s,github.com/obot-platform/kubernetes-kms=%s,github.com/obot-platform/k8s-cloudkms-plugin=%s"\n' \
+printf 'export FRAGAI_SERVER_VERSIONS="github.com/obot-platform/aws-encryption-provider=%s,github.com/obot-platform/kubernetes-kms=%s,github.com/obot-platform/k8s-cloudkms-plugin=%s"\n' \
     "${AWS_ENCRYPTION_SOURCE_REVISION:0:7}" \
     "${AZURE_ENCRYPTION_SOURCE_REVISION:0:7}" \
     "${GCP_ENCRYPTION_SOURCE_REVISION:0:7}" \

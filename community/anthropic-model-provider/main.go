@@ -12,8 +12,8 @@ import (
 
 func main() {
 	cfg := &proxy.Config{
-		APIKey:               os.Getenv("OBOT_ANTHROPIC_MODEL_PROVIDER_API_KEY"),
-		PersonalAPIKeyHeader: "X-Obot-OBOT_ANTHROPIC_MODEL_PROVIDER_API_KEY",
+		APIKey:               os.Getenv("FRAGAI_ANTHROPIC_MODEL_PROVIDER_API_KEY"),
+		PersonalAPIKeyHeader: "X-Obot-FRAGAI_ANTHROPIC_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              "https://api.anthropic.com/v1/",
 		Name:                 "Anthropic",

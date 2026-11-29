@@ -23,24 +23,24 @@ import (
 )
 
 type Options struct {
-	ClientID                          string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_CLIENT_ID"`
-	ClientSecret                      string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_CLIENT_SECRET"`
-	IssuerURL                         string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_ISSUER_URL" default:"https://oauth.id.jumpcloud.com/"`
-	APIKey                            string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_API_KEY" optional:"true"`
-	APIBaseURL                        string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_API_BASE_URL" optional:"true" default:"https://console.jumpcloud.com"`
-	APIOrgID                          string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_API_ORG_ID" optional:"true"`
-	ServiceAccountClientID            string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_ID" optional:"true"`
-	ServiceAccountClientSecret        string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_SECRET" optional:"true"`
-	ServiceAccountTokenURL            string `env:"OBOT_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_TOKEN_URL" optional:"true" default:"https://admin-oauth.id.jumpcloud.com/oauth2/token"`
+	ClientID                          string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_CLIENT_ID"`
+	ClientSecret                      string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_CLIENT_SECRET"`
+	IssuerURL                         string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_ISSUER_URL" default:"https://oauth.id.jumpcloud.com/"`
+	APIKey                            string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_API_KEY" optional:"true"`
+	APIBaseURL                        string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_API_BASE_URL" optional:"true" default:"https://console.jumpcloud.com"`
+	APIOrgID                          string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_API_ORG_ID" optional:"true"`
+	ServiceAccountClientID            string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_ID" optional:"true"`
+	ServiceAccountClientSecret        string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_SECRET" optional:"true"`
+	ServiceAccountTokenURL            string `env:"FRAGAI_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_TOKEN_URL" optional:"true" default:"https://admin-oauth.id.jumpcloud.com/oauth2/token"`
 	ObotServerURL                     string `env:"OBOT_SERVER_PUBLIC_URL,OBOT_SERVER_URL"`
 	PostgresConnectionDSN             string `env:"OBOT_AUTH_PROVIDER_POSTGRES_CONNECTION_DSN" optional:"true"`
 	PostgresMaxConnections            int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_MAX_CONNECTIONS" optional:"true"`
 	PostgresMaxIdleConnections        int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_MAX_IDLE_CONNECTIONS" optional:"true"`
 	PostgresConnectionLifetimeSeconds int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_CONNECTION_LIFETIME_SECONDS" optional:"true"`
 	AuthCookieSecret                  string `usage:"Secret used to encrypt cookie" env:"OBOT_AUTH_PROVIDER_COOKIE_SECRET"`
-	AuthEmailDomains                  string `usage:"Email domains allowed for authentication" default:"*" env:"OBOT_AUTH_PROVIDER_EMAIL_DOMAINS"`
-	AuthTokenRefreshDuration          string `usage:"Duration to refresh auth token after" optional:"true" default:"1h" env:"OBOT_AUTH_PROVIDER_TOKEN_REFRESH_DURATION"`
-	LoggingEnabled                    string `usage:"Enable oauth2-proxy logging" optional:"true" env:"OBOT_AUTH_PROVIDER_ENABLE_LOGGING"`
+	AuthEmailDomains                  string `usage:"Email domains allowed for authentication" default:"*" env:"FRAGAI_AUTH_PROVIDER_EMAIL_DOMAINS"`
+	AuthTokenRefreshDuration          string `usage:"Duration to refresh auth token after" optional:"true" default:"1h" env:"FRAGAI_AUTH_PROVIDER_TOKEN_REFRESH_DURATION"`
+	LoggingEnabled                    string `usage:"Enable oauth2-proxy logging" optional:"true" env:"FRAGAI_AUTH_PROVIDER_ENABLE_LOGGING"`
 }
 
 type server struct {
@@ -131,11 +131,11 @@ func main() {
 	hasAPIKey := strings.TrimSpace(opts.APIKey) != ""
 	hasServiceAccount := strings.TrimSpace(opts.ServiceAccountClientID) != "" || strings.TrimSpace(opts.ServiceAccountClientSecret) != ""
 	if !hasAPIKey && !hasServiceAccount {
-		fmt.Printf("ERROR: jumpcloud-auth-provider: either OBOT_JUMPCLOUD_AUTH_PROVIDER_API_KEY or JumpCloud service-account credentials must be set\n")
+		fmt.Printf("ERROR: jumpcloud-auth-provider: either FRAGAI_JUMPCLOUD_AUTH_PROVIDER_API_KEY or JumpCloud service-account credentials must be set\n")
 		os.Exit(1)
 	}
 	if hasServiceAccount && (strings.TrimSpace(opts.ServiceAccountClientID) == "" || strings.TrimSpace(opts.ServiceAccountClientSecret) == "") {
-		fmt.Printf("ERROR: jumpcloud-auth-provider: both OBOT_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_ID and OBOT_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_SECRET must be set together\n")
+		fmt.Printf("ERROR: jumpcloud-auth-provider: both FRAGAI_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_ID and FRAGAI_JUMPCLOUD_AUTH_PROVIDER_SERVICE_ACCOUNT_CLIENT_SECRET must be set together\n")
 		os.Exit(1)
 	}
 
