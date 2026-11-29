@@ -7,6 +7,8 @@
 !source/obot-mcp-server/test_server.py
 !source/obot-mcp-server/obot_mcp/
 !source/obot-mcp-server/obot_mcp/*.py
+!tests/
+!tests/test_platform_url.py
 !sources.lock.json
 !THIRD_PARTY_NOTICES.md
 !PUBLICATION_AUTHORIZATION.md
