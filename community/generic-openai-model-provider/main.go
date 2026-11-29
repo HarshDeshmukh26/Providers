@@ -32,7 +32,7 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:               os.Getenv("FRAGAI_GENERIC_OPENAI_MODEL_PROVIDER_API_KEY"), // optional, as e.g. Ollama doesn't require an API key
-		PersonalAPIKeyHeader: "X-Obot-FRAGAI_GENERIC_OPENAI_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader: "X-FragAI-FRAGAI_GENERIC_OPENAI_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              u.String(),
 		RewriteModelsFn:      proxy.RewriteAllModelsWithUsage("llm"),

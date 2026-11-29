@@ -30,7 +30,7 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:               apiKey,
-		PersonalAPIKeyHeader: "X-Obot-FRAGAI_XAI_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader: "X-FragAI-FRAGAI_XAI_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              "https://api.x.ai/v1",
 		RewriteModelsFn:      RewriteGrokModels,

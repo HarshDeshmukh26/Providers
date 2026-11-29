@@ -23,6 +23,9 @@
       "pyproject.toml": "802844514ee6a07dfd7412436ec6df033658d9af53f58658c9a60bb529b5fb0c",
       "test_server.py": "7c419925d5baf28321dc77580123a18e021e7d39181ac409bfb1e63e453c5093",
       "uv.lock": "aa06b15da1139fa20ce03e072d914bef565c5d1aae76286aa1488b9ba284abfb"
+    },
+    "patchedFiles": {
+      "obot_mcp/config.py": "7eda4a9e9cd4bed9d95c0ebf3dad9bb2bc573c0e2f016dedc2c0a9a2559cf4d5"
     }
   },
   "redistribution": {

@@ -27,10 +27,10 @@ func (s *Server) Openaiv1ProxyRedirect(req *http.Request) {
 	req.Host = req.URL.Host
 
 	apiKey := s.cfg.APIKey
-	if requestAPIKey := req.Header.Get("X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
+	if requestAPIKey := req.Header.Get("X-FragAI-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
 		apiKey = requestAPIKey
-		req.Header.Del("X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY")
 	}
+	proxy.StripProviderCredentialHeaders(req.Header)
 	req.Header.Set("Authorization", "Bearer "+apiKey)
 
 	if req.Body == nil || s.cfg.URL.Host != proxy.OpenaiBaseHostName || req.URL.Path != proxy.ChatCompletionsPath {

@@ -14,7 +14,8 @@ RUN --mount=type=cache,id=fragai-discovery-uv,target=/root/.cache/uv,sharing=loc
 
 FROM builder AS test
 COPY source/obot-mcp-server/test_server.py ./
-RUN /app/.venv/bin/python -m pytest test_server.py -q
+COPY tests/test_platform_url.py ./
+RUN /app/.venv/bin/python -m pytest test_server.py test_platform_url.py -q
 
 FROM ${PYTHON_IMAGE} AS runtime
 WORKDIR /app

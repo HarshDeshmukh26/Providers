@@ -30,13 +30,16 @@ assert.deepEqual(
   Object.keys(lock.source.files).sort(),
   "Snapshot file set differs from its lock",
 );
-for (const [name, expected] of Object.entries(lock.source.files)) {
+for (const name of Object.keys(lock.source.patchedFiles ?? {})) {
+  assert(lock.source.files[name], `Unknown patched source file: ${name}`);
+}
+for (const [name, upstream] of Object.entries(lock.source.files)) {
   assert(!name.split("/").includes("..") && !path.isAbsolute(name));
   assert.equal(
     createHash("sha256")
       .update(fs.readFileSync(path.join(sourceRoot, name)))
       .digest("hex"),
-    expected,
+    lock.source.patchedFiles?.[name] ?? upstream,
     `Source changed: ${name}`,
   );
 }
@@ -94,5 +97,5 @@ if (process.argv.includes("--publication")) {
   assert(!dockerfile.includes("pending-terms-local-review-only"));
 }
 console.log(
-  `Verified ${Object.keys(lock.source.files).length} exact source files and digest-pinned build inputs. Publication status: ${lock.redistribution.status}.`,
+  `Verified ${Object.keys(lock.source.files).length} locked source files and digest-pinned build inputs. Publication status: ${lock.redistribution.status}.`,
 );

@@ -41,8 +41,8 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:                apiKey,
-		PersonalAPIKeyHeader:  "X-Obot-FRAGAI_VLLM_MODEL_PROVIDER_API_KEY",
-		PersonalBaseURLHeader: "X-Obot-FRAGAI_VLLM_MODEL_PROVIDER_ENDPOINT",
+		PersonalAPIKeyHeader:  "X-FragAI-FRAGAI_VLLM_MODEL_PROVIDER_API_KEY",
+		PersonalBaseURLHeader: "X-FragAI-FRAGAI_VLLM_MODEL_PROVIDER_ENDPOINT",
 		ListenPort:            os.Getenv("PORT"),
 		BaseURL:               strings.TrimSuffix(u.String(), "/v1") + "/v1", // make sure we have /v1 for vLLM
 		RewriteModelsFn:       proxy.RewriteAllModelsWithUsage("llm"),

@@ -39,7 +39,7 @@ func main() {
 	}
 
 	cfg := &proxy.Config{
-		PersonalBaseURLHeader: "X-Obot-OLLAMA_MODEL_PROVIDER_HOST",
+		PersonalBaseURLHeader: "X-FragAI-OLLAMA_MODEL_PROVIDER_HOST",
 		ListenPort:            os.Getenv("PORT"),
 		BaseURL:               u.String(),
 		RewriteModelsFn:       proxy.RewriteAllModelsWithUsage("llm"),

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 source /sources.lock.env
-mkdir -p /package/bin /package/obot-providers /package/licenses/encryption
+mkdir -p /package/bin /package/fragai-providers /package/licenses/encryption
 mkdir -p /package/etc/ssl/certs /package/tmp
 chmod 1777 /package/tmp
 cp /etc/ssl/certs/ca-certificates.crt /package/etc/ssl/certs/
@@ -29,4 +29,4 @@ printf 'export FRAGAI_SERVER_VERSIONS="github.com/obot-platform/aws-encryption-p
     "${AWS_ENCRYPTION_SOURCE_REVISION:0:7}" \
     "${AZURE_ENCRYPTION_SOURCE_REVISION:0:7}" \
     "${GCP_ENCRYPTION_SOURCE_REVISION:0:7}" \
-    > /package/obot-providers/.envrc.providers.encryption-bins
+    > /package/fragai-providers/.envrc.providers.encryption-bins

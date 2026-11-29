@@ -5,7 +5,7 @@ The home of official Obot providers
 linker build IDs removed. Set `CGO_ENABLED=1` if a local build requires cgo.
 
 The `providers` and `encryption-bins` Docker targets package UPX-compressed
-binaries in `scratch` images. Obot consumes the existing `/obot-providers` and
+binaries in `scratch` images. Obot consumes the existing `/fragai-providers` and
 `/bin/*-encryption-provider` paths with `COPY --from`; the images have no shell or
 default command. A CA certificate bundle and writable `/tmp` are included for
 running a binary directly with an explicit `--entrypoint`.

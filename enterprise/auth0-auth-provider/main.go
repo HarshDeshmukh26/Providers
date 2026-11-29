@@ -27,12 +27,12 @@ type Options struct {
 	ClientID                          string `env:"FRAGAI_AUTH0_AUTH_PROVIDER_CLIENT_ID"`
 	ClientSecret                      string `env:"FRAGAI_AUTH0_AUTH_PROVIDER_CLIENT_SECRET"`
 	Domain                            string `env:"FRAGAI_AUTH0_AUTH_PROVIDER_DOMAIN"`
-	ObotServerURL                     string `env:"OBOT_SERVER_PUBLIC_URL,OBOT_SERVER_URL"`
-	PostgresConnectionDSN             string `env:"OBOT_AUTH_PROVIDER_POSTGRES_CONNECTION_DSN" optional:"true"`
-	PostgresMaxConnections            int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_MAX_CONNECTIONS" optional:"true"`
-	PostgresMaxIdleConnections        int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_MAX_IDLE_CONNECTIONS" optional:"true"`
-	PostgresConnectionLifetimeSeconds int    `env:"OBOT_AUTH_PROVIDER_POSTGRES_CONNECTION_LIFETIME_SECONDS" optional:"true"`
-	AuthCookieSecret                  string `usage:"Secret used to encrypt cookie" env:"OBOT_AUTH_PROVIDER_COOKIE_SECRET"`
+	ObotServerURL                     string `env:"FRAGAI_SERVER_PUBLIC_URL,FRAGAI_SERVER_URL"`
+	PostgresConnectionDSN             string `env:"FRAGAI_AUTH_PROVIDER_POSTGRES_CONNECTION_DSN" optional:"true"`
+	PostgresMaxConnections            int    `env:"FRAGAI_AUTH_PROVIDER_POSTGRES_MAX_CONNECTIONS" optional:"true"`
+	PostgresMaxIdleConnections        int    `env:"FRAGAI_AUTH_PROVIDER_POSTGRES_MAX_IDLE_CONNECTIONS" optional:"true"`
+	PostgresConnectionLifetimeSeconds int    `env:"FRAGAI_AUTH_PROVIDER_POSTGRES_CONNECTION_LIFETIME_SECONDS" optional:"true"`
+	AuthCookieSecret                  string `usage:"Secret used to encrypt cookie" env:"FRAGAI_AUTH_PROVIDER_COOKIE_SECRET"`
 	AuthEmailDomains                  string `usage:"Email domains allowed for authentication" default:"*" env:"FRAGAI_AUTH_PROVIDER_EMAIL_DOMAINS"`
 	AuthTokenRefreshDuration          string `usage:"Duration to refresh auth token after" optional:"true" default:"1h" env:"FRAGAI_AUTH_PROVIDER_TOKEN_REFRESH_DURATION"`
 
@@ -158,7 +158,7 @@ func main() {
 	mux.HandleFunc("/obot-list-user-auth-groups", srv.listUserGroups)
 	mux.HandleFunc("/", oauthProxy.ServeHTTP)
 
-	listenHost := os.Getenv("OBOT_PROVIDER_LISTEN_HOST")
+	listenHost := os.Getenv("FRAGAI_PROVIDER_LISTEN_HOST")
 	if listenHost == "" {
 		listenHost = "127.0.0.1"
 	}

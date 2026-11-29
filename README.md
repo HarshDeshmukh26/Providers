@@ -8,6 +8,13 @@ new provider bundles. Build them with the matching
 governance-platform Step 3A branch. Auth daemon settings supplied internally
 by the platform retain their existing names.
 
+Step 3B bundles use `/fragai-providers` and `FRAGAI_*` daemon settings.
+When building Governance Platform with a rebuilt bundle, set the matching
+`PROVIDERS_IMAGE_ROOT`, `ENTERPRISE_PROVIDERS_IMAGE_ROOT`, or
+`ENCRYPTION_BINS_IMAGE_ROOT` build argument to `/fragai-providers` along
+with the corresponding image override. Each currently pinned bundle carries
+its original directory layout.
+
 ## Build locally
 
 Docker with BuildKit is required. Neither a cloud build server nor registry

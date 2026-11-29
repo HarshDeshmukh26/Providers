@@ -34,7 +34,7 @@ type Config struct {
 	APIKey string
 
 	// PersonalAPIKeyHeader is used to pull personal API keys that will be used when forwarding the request to the model provider
-	// Should start with `X-Obot-`
+	// Should start with `X-FragAI-`
 	PersonalAPIKeyHeader string
 
 	// PersonalBaseURLHeader is used to pull a personal base URL from the headers of a request to be used when forwarding the request to the model provider.
@@ -123,7 +123,7 @@ func Run(cfg *Config) error {
 		mux.HandleFunc(path, handler)
 	}
 
-	listenHost := os.Getenv("OBOT_PROVIDER_LISTEN_HOST")
+	listenHost := os.Getenv("FRAGAI_PROVIDER_LISTEN_HOST")
 	if listenHost == "" {
 		listenHost = "127.0.0.1"
 	}
@@ -170,12 +170,22 @@ func (s *server) proxyDirector(req *http.Request) {
 	apiKey := s.cfg.APIKey
 	if requestAPIKey := req.Header.Get(s.cfg.PersonalAPIKeyHeader); requestAPIKey != "" {
 		apiKey = requestAPIKey
-		req.Header.Del(s.cfg.PersonalAPIKeyHeader)
 	}
+	StripProviderCredentialHeaders(req.Header)
 	req.Header.Set("Authorization", "Bearer "+apiKey)
 
 	if s.cfg.RewriteHeaderFn != nil {
 		s.cfg.RewriteHeaderFn(req.Header)
+	}
+}
+
+// StripProviderCredentialHeaders keeps per-request platform credentials inside the daemon.
+func StripProviderCredentialHeaders(header http.Header) {
+	for key := range header {
+		name := strings.ToLower(key)
+		if strings.HasPrefix(name, "x-fragai-") || strings.HasPrefix(name, "x-obot-") {
+			delete(header, key)
+		}
 	}
 }
 

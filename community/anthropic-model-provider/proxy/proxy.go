@@ -29,10 +29,10 @@ func (s *Server) AnthropicProxyRedirect(req *http.Request) {
 	req.Host = req.URL.Host
 
 	apiKey := s.cfg.APIKey
-	if requestAPIKey := req.Header.Get("X-Obot-FRAGAI_ANTHROPIC_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
+	if requestAPIKey := req.Header.Get("X-FragAI-FRAGAI_ANTHROPIC_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
 		apiKey = requestAPIKey
-		req.Header.Del("X-Obot-FRAGAI_ANTHROPIC_MODEL_PROVIDER_API_KEY")
 	}
+	proxy.StripProviderCredentialHeaders(req.Header)
 	req.Header.Del("Authorization")
 	req.Header.Set("x-api-key", apiKey)
 	req.Header.Set("anthropic-version", "2023-06-01")

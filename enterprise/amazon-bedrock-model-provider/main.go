@@ -95,7 +95,7 @@ func mainErr(ctx context.Context, isValidate bool) error {
 		http.NotFound(w, r)
 	})
 
-	listenHost := os.Getenv("OBOT_PROVIDER_LISTEN_HOST")
+	listenHost := os.Getenv("FRAGAI_PROVIDER_LISTEN_HOST")
 	if listenHost == "" {
 		listenHost = "127.0.0.1"
 	}

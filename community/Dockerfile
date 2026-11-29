@@ -13,20 +13,20 @@ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 COPY --from=runtime-files /runtime/ /
 
 FROM base AS providers-builder
-WORKDIR /obot-providers/providers
-COPY . /obot-providers/providers
+WORKDIR /fragai-providers/providers
+COPY . /fragai-providers/providers
 ARG TARGETOS
 ARG TARGETARCH
 RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} make package-providers && \
-    mkdir -p /providers-runtime/obot-providers/providers && \
-    cp -a /obot-providers/.envrc.providers.providers /providers-runtime/obot-providers/ && \
-    cp -a /obot-providers/providers/auth-providers /providers-runtime/obot-providers/providers/ && \
-    cp -a /obot-providers/providers/model-providers /providers-runtime/obot-providers/providers/ && \
-    for bin_dir in /obot-providers/providers/*-provider/bin; do \
+    mkdir -p /providers-runtime/fragai-providers/providers && \
+    cp -a /fragai-providers/.envrc.providers.providers /providers-runtime/fragai-providers/ && \
+    cp -a /fragai-providers/providers/auth-providers /providers-runtime/fragai-providers/providers/ && \
+    cp -a /fragai-providers/providers/model-providers /providers-runtime/fragai-providers/providers/ && \
+    for bin_dir in /fragai-providers/providers/*-provider/bin; do \
         provider_dir="$(dirname "${bin_dir}")"; \
-        dest="/providers-runtime/obot-providers/providers/$(basename "${provider_dir}")"; \
+        dest="/providers-runtime/fragai-providers/providers/$(basename "${provider_dir}")"; \
         mkdir -p "${dest}"; \
         cp -a "${bin_dir}" "${dest}/"; \
     done
@@ -35,31 +35,31 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 FROM providers-builder AS providers-package
 ARG COMPRESS_BINARIES=true
 RUN case "$COMPRESS_BINARIES" in \
-        true) upx --best --lzma /providers-runtime/obot-providers/providers/*-provider/bin/obot-provider && \
-            upx --test /providers-runtime/obot-providers/providers/*-provider/bin/obot-provider ;; \
+        true) upx --best --lzma /providers-runtime/fragai-providers/providers/*-provider/bin/obot-provider && \
+            upx --test /providers-runtime/fragai-providers/providers/*-provider/bin/obot-provider ;; \
         false) ;; \
         *) echo 'COMPRESS_BINARIES must be true or false' >&2; exit 1 ;; \
     esac
 
 FROM runtime AS providers
-WORKDIR /obot-providers/providers
-COPY --from=providers-package /providers-runtime/obot-providers/ /obot-providers/
+WORKDIR /fragai-providers/providers
+COPY --from=providers-package /providers-runtime/fragai-providers/ /fragai-providers/
 
 FROM base AS encryption-bins-builder
-WORKDIR /obot-providers
-COPY ./Makefile /obot-providers/
-COPY ./scripts/package-encryption-bins.sh /obot-providers/scripts/
+WORKDIR /fragai-providers
+COPY ./Makefile /fragai-providers/
+COPY ./scripts/package-encryption-bins.sh /fragai-providers/scripts/
 
 ARG TARGETOS
 ARG TARGETARCH
 RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/root/go/pkg/mod \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} BIN_DIR=/obot-providers/bin make package-encryption-bins && \
-    mkdir -p /encryption-bins-runtime/bin /encryption-bins-runtime/obot-providers && \
-    cp -a /obot-providers/.envrc.providers.encryption-bins /encryption-bins-runtime/obot-providers/ && \
-    cp -a /obot-providers/bin/aws-encryption-provider /encryption-bins-runtime/bin/ && \
-    cp -a /obot-providers/bin/azure-encryption-provider /encryption-bins-runtime/bin/ && \
-    cp -a /obot-providers/bin/gcp-encryption-provider /encryption-bins-runtime/bin/
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} BIN_DIR=/fragai-providers/bin make package-encryption-bins && \
+    mkdir -p /encryption-bins-runtime/bin /encryption-bins-runtime/fragai-providers && \
+    cp -a /fragai-providers/.envrc.providers.encryption-bins /encryption-bins-runtime/fragai-providers/ && \
+    cp -a /fragai-providers/bin/aws-encryption-provider /encryption-bins-runtime/bin/ && \
+    cp -a /fragai-providers/bin/azure-encryption-provider /encryption-bins-runtime/bin/ && \
+    cp -a /fragai-providers/bin/gcp-encryption-provider /encryption-bins-runtime/bin/
 
 FROM encryption-bins-builder AS encryption-bins-package
 ARG COMPRESS_BINARIES=true
@@ -71,6 +71,6 @@ RUN case "$COMPRESS_BINARIES" in \
     esac
 
 FROM runtime AS encryption-bins
-WORKDIR /obot-providers
+WORKDIR /fragai-providers
 COPY --from=encryption-bins-package /encryption-bins-runtime/bin/ /bin/
-COPY --from=encryption-bins-package /encryption-bins-runtime/obot-providers/ /obot-providers/
+COPY --from=encryption-bins-package /encryption-bins-runtime/fragai-providers/ /fragai-providers/

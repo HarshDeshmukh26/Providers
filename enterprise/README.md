@@ -7,7 +7,7 @@ removed. Set `CGO_ENABLED=1` if a local build requires cgo.
 
 `make docker-build` packages the provider registries, version metadata, and
 UPX-compressed binaries in a `scratch` image. Obot consumes the existing
-`/obot-providers` directory with `COPY --from`; the image has no shell or default
+`/fragai-providers` directory with `COPY --from`; the image has no shell or default
 command. A CA certificate bundle and writable `/tmp` are included for running a
 provider directly with an explicit `--entrypoint`.
 
