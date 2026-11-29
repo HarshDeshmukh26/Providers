@@ -31,9 +31,9 @@ func TestValidationErrorMessageForInvalidHost(t *testing.T) {
 }
 
 func TestValidationErrorMessageForInvalidDeployments(t *testing.T) {
-	t.Setenv("OBOT_AZURE_MODEL_PROVIDER_ENDPOINT", "https://example.openai.azure.com")
-	t.Setenv("OBOT_AZURE_MODEL_PROVIDER_API_KEY", "unused")
-	t.Setenv("OBOT_AZURE_MODEL_PROVIDER_DEPLOYMENTS", "claude-haiku-4-5:lflm:anthropic")
+	t.Setenv("FRAGAI_AZURE_MODEL_PROVIDER_ENDPOINT", "https://example.openai.azure.com")
+	t.Setenv("FRAGAI_AZURE_MODEL_PROVIDER_API_KEY", "unused")
+	t.Setenv("FRAGAI_AZURE_MODEL_PROVIDER_DEPLOYMENTS", "claude-haiku-4-5:lflm:anthropic")
 
 	err := mainErr(context.Background(), true)
 	message := validationErrorMessage(err)

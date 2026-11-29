@@ -2,7 +2,11 @@
 
 Owned provider source and image builds for FragAI. The initial migration uses
 the exact community and enterprise `v0.26.0` source snapshots. It preserves
-provider IDs, manifest contents, configuration names, and executable paths.
+provider IDs and executable paths.
+Phase 7 Step 3A uses FRAGAI_ configuration names for
+new provider bundles. Build them with the matching
+governance-platform Step 3A branch. Auth daemon settings supplied internally
+by the platform retain their existing names.
 
 ## Build locally
 

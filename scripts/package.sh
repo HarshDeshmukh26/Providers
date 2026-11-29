@@ -53,6 +53,6 @@ case "${COMPRESS_BINARIES:-true}" in
     *) echo 'COMPRESS_BINARIES must be true or false' >&2; exit 1 ;;
 esac
 
-printf 'export OBOT_SERVER_PROVIDER_REGISTRIES="/obot-providers/%s"\nexport OBOT_SERVER_VERSIONS="github.com/HarshDeshmukh26/Providers/%s=%s"\n' \
+printf 'export FRAGAI_SERVER_PROVIDER_REGISTRIES="/obot-providers/%s"\nexport FRAGAI_SERVER_VERSIONS="github.com/HarshDeshmukh26/Providers/%s=%s"\n' \
     "$registry" "$kind" "$revision" \
     > "/package/obot-providers/.envrc.providers.$envrc"

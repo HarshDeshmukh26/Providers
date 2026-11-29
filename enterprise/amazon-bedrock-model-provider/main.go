@@ -30,19 +30,19 @@ func main() {
 }
 
 func mainErr(ctx context.Context, isValidate bool) error {
-	accessKeyID := os.Getenv("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_ACCESS_KEY_ID")
+	accessKeyID := os.Getenv("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_ACCESS_KEY_ID")
 	if accessKeyID == "" {
-		return errors.New("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_ACCESS_KEY_ID not found")
+		return errors.New("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_ACCESS_KEY_ID not found")
 	}
 
-	secretAccessKey := os.Getenv("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_SECRET_ACCESS_KEY")
+	secretAccessKey := os.Getenv("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_SECRET_ACCESS_KEY")
 	if secretAccessKey == "" {
-		return errors.New("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_SECRET_ACCESS_KEY not found")
+		return errors.New("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_SECRET_ACCESS_KEY not found")
 	}
 
-	sessionToken := os.Getenv("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_SESSION_TOKEN")
+	sessionToken := os.Getenv("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_SESSION_TOKEN")
 
-	region := os.Getenv("OBOT_AMAZON_BEDROCK_MODEL_PROVIDER_REGION")
+	region := os.Getenv("FRAGAI_AMAZON_BEDROCK_MODEL_PROVIDER_REGION")
 	if region == "" {
 		region = "us-east-1"
 	}

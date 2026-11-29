@@ -27,9 +27,9 @@ func (s *Server) Openaiv1ProxyRedirect(req *http.Request) {
 	req.Host = req.URL.Host
 
 	apiKey := s.cfg.APIKey
-	if requestAPIKey := req.Header.Get("X-Obot-OBOT_OPENAI_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
+	if requestAPIKey := req.Header.Get("X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY"); requestAPIKey != "" {
 		apiKey = requestAPIKey
-		req.Header.Del("X-Obot-OBOT_OPENAI_MODEL_PROVIDER_API_KEY")
+		req.Header.Del("X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY")
 	}
 	req.Header.Set("Authorization", "Bearer "+apiKey)
 

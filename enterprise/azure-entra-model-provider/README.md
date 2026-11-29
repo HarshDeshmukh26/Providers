@@ -29,13 +29,13 @@ az cognitiveservices account show \
 
 | Variable | Description | Example |
 |---|---|---|
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT` | Azure OpenAI endpoint URL | `https://my-resource.openai.azure.com` |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID` | Entra ID application (client) ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET` | Entra ID client secret | |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID` | Entra ID tenant ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID` | Azure subscription ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP` | Resource group containing the account | `my-resource-group` |
-| `OBOT_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME` | Cognitive Services account name | `my-openai-account` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_ENDPOINT` | Azure OpenAI endpoint URL | `https://my-resource.openai.azure.com` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_ID` | Entra ID application (client) ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_CLIENT_SECRET` | Entra ID client secret | |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_TENANT_ID` | Entra ID tenant ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_SUBSCRIPTION_ID` | Azure subscription ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_GROUP` | Resource group containing the account | `my-resource-group` |
+| `FRAGAI_AZURE_ENTRA_MODEL_PROVIDER_RESOURCE_NAME` | Cognitive Services account name | `my-openai-account` |
 
 ## How deployment discovery works
 

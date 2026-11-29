@@ -8,14 +8,14 @@ import (
 )
 
 func main() {
-	apiKey := os.Getenv("OBOT_DEEPSEEK_MODEL_PROVIDER_API_KEY")
+	apiKey := os.Getenv("FRAGAI_DEEPSEEK_MODEL_PROVIDER_API_KEY")
 	if apiKey == "" {
-		fmt.Println("OBOT_DEEPSEEK_MODEL_PROVIDER_API_KEY is not set, credential must be provided on a per-request basis")
+		fmt.Println("FRAGAI_DEEPSEEK_MODEL_PROVIDER_API_KEY is not set, credential must be provided on a per-request basis")
 	}
 
 	cfg := &proxy.Config{
 		APIKey:               apiKey,
-		PersonalAPIKeyHeader: "X-Obot-OBOT_DEEPSEEK_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader: "X-Obot-FRAGAI_DEEPSEEK_MODEL_PROVIDER_API_KEY",
 		ListenPort:           os.Getenv("PORT"),
 		BaseURL:              "https://api.deepseek.com/v1",
 		RewriteModelsFn:      proxy.RewriteAllModelsWithUsage("llm"),

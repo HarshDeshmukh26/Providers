@@ -11,9 +11,9 @@ import (
 )
 
 func main() {
-	apiKey := os.Getenv("OBOT_OPENAI_MODEL_PROVIDER_API_KEY")
+	apiKey := os.Getenv("FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY")
 	if apiKey == "" {
-		fmt.Println("OBOT_OPENAI_MODEL_PROVIDER_API_KEY environment variable not set, credential must be provided on a per-request basis")
+		fmt.Println("FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY environment variable not set, credential must be provided on a per-request basis")
 	}
 
 	port := os.Getenv("PORT")
@@ -23,7 +23,7 @@ func main() {
 
 	cfg := &proxy.Config{
 		APIKey:                apiKey,
-		PersonalAPIKeyHeader:  "X-Obot-OBOT_OPENAI_MODEL_PROVIDER_API_KEY",
+		PersonalAPIKeyHeader:  "X-Obot-FRAGAI_OPENAI_MODEL_PROVIDER_API_KEY",
 		ListenPort:            port,
 		BaseURL:               "https://api.openai.com/v1",
 		RewriteModelsFn:       proxy.DefaultRewriteModelsResponse,

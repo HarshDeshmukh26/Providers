@@ -36,23 +36,23 @@ func main() {
 }
 
 func mainErr(ctx context.Context, isValidate bool) error {
-	endpoint := os.Getenv("OBOT_AZURE_MODEL_PROVIDER_ENDPOINT")
+	endpoint := os.Getenv("FRAGAI_AZURE_MODEL_PROVIDER_ENDPOINT")
 	if endpoint == "" {
-		return errors.New("OBOT_AZURE_MODEL_PROVIDER_ENDPOINT not found")
+		return errors.New("FRAGAI_AZURE_MODEL_PROVIDER_ENDPOINT not found")
 	}
 	endpoint = strings.TrimRight(endpoint, "/")
 	if err := azurecommon.ValidateEndpoint(endpoint); err != nil {
-		return fmt.Errorf("invalid OBOT_AZURE_MODEL_PROVIDER_ENDPOINT: %w", err)
+		return fmt.Errorf("invalid FRAGAI_AZURE_MODEL_PROVIDER_ENDPOINT: %w", err)
 	}
 
-	apiKey := os.Getenv("OBOT_AZURE_MODEL_PROVIDER_API_KEY")
+	apiKey := os.Getenv("FRAGAI_AZURE_MODEL_PROVIDER_API_KEY")
 	if apiKey == "" {
-		return errors.New("OBOT_AZURE_MODEL_PROVIDER_API_KEY not found")
+		return errors.New("FRAGAI_AZURE_MODEL_PROVIDER_API_KEY not found")
 	}
 
-	deploymentsStr := os.Getenv("OBOT_AZURE_MODEL_PROVIDER_DEPLOYMENTS")
+	deploymentsStr := os.Getenv("FRAGAI_AZURE_MODEL_PROVIDER_DEPLOYMENTS")
 	if deploymentsStr == "" {
-		return errors.New("OBOT_AZURE_MODEL_PROVIDER_DEPLOYMENTS not found")
+		return errors.New("FRAGAI_AZURE_MODEL_PROVIDER_DEPLOYMENTS not found")
 	}
 	deployments, err := parseDeployments(deploymentsStr)
 	if err != nil {

@@ -16,15 +16,15 @@ else
     echo "No build script found in ${REPO}"
 fi
 
-OBOT_SERVER_VERSIONS="$(
+FRAGAI_SERVER_VERSIONS="$(
     cat <<VERSIONS
-${REPO}=$(cd /obot-providers/providers && git rev-parse --short HEAD),${OBOT_SERVER_VERSIONS}
+${REPO}=$(cd /obot-providers/providers && git rev-parse --short HEAD),${FRAGAI_SERVER_VERSIONS}
 VERSIONS
 )"
-OBOT_SERVER_VERSIONS="${OBOT_SERVER_VERSIONS%,}"
+FRAGAI_SERVER_VERSIONS="${FRAGAI_SERVER_VERSIONS%,}"
 
 cd /obot-providers
 cat <<EOF >.envrc.providers.${REPO_NAME}
-export OBOT_SERVER_PROVIDER_REGISTRIES="/obot-providers/providers"
-export OBOT_SERVER_VERSIONS="${OBOT_SERVER_VERSIONS}"
+export FRAGAI_SERVER_PROVIDER_REGISTRIES="/obot-providers/providers"
+export FRAGAI_SERVER_VERSIONS="${FRAGAI_SERVER_VERSIONS}"
 EOF

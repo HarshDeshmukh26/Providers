@@ -11,9 +11,9 @@ if [ ! -e aws-encryption-provider ]; then
 fi
 cd /obot-providers/aws-encryption-provider
 go build -trimpath -ldflags="-s -w -buildid=" -o "${BIN_DIR}/aws-encryption-provider" cmd/server/main.go
-OBOT_SERVER_VERSIONS="$(
+FRAGAI_SERVER_VERSIONS="$(
     cat <<VERSIONS
-github.com/obot-platform/aws-encryption-provider=$(git rev-parse --short HEAD),${OBOT_SERVER_VERSIONS}
+github.com/obot-platform/aws-encryption-provider=$(git rev-parse --short HEAD),${FRAGAI_SERVER_VERSIONS}
 VERSIONS
 )"
 
@@ -24,12 +24,12 @@ if [ ! -e kubernetes-kms ]; then
 fi
 cd /obot-providers/kubernetes-kms
 go build -trimpath -ldflags="-s -w -buildid=" -o "${BIN_DIR}/azure-encryption-provider" cmd/server/main.go
-OBOT_SERVER_VERSIONS="$(
+FRAGAI_SERVER_VERSIONS="$(
     cat <<VERSIONS
-github.com/obot-platform/kubernetes-kms=$(git rev-parse --short HEAD),${OBOT_SERVER_VERSIONS}
+github.com/obot-platform/kubernetes-kms=$(git rev-parse --short HEAD),${FRAGAI_SERVER_VERSIONS}
 VERSIONS
 )"
-OBOT_SERVER_VERSIONS="${OBOT_SERVER_VERSIONS%,}"
+FRAGAI_SERVER_VERSIONS="${FRAGAI_SERVER_VERSIONS%,}"
 
 cd /obot-providers
 
@@ -38,13 +38,13 @@ if [ ! -e k8s-cloudkms-plugin ]; then
 fi
 cd /obot-providers/k8s-cloudkms-plugin
 go build -trimpath -ldflags="-s -w -buildid=" -o "${BIN_DIR}/gcp-encryption-provider" cmd/k8s-cloudkms-plugin/main.go
-OBOT_SERVER_VERSIONS="$(
+FRAGAI_SERVER_VERSIONS="$(
     cat <<VERSIONS
-github.com/obot-platform/k8s-cloudkms-plugin=$(git rev-parse --short HEAD),${OBOT_SERVER_VERSIONS}
+github.com/obot-platform/k8s-cloudkms-plugin=$(git rev-parse --short HEAD),${FRAGAI_SERVER_VERSIONS}
 VERSIONS
 )"
 
 cd /obot-providers
 cat <<EOF >.envrc.providers.encryption-bins
-export OBOT_SERVER_VERSIONS="${OBOT_SERVER_VERSIONS}"
+export FRAGAI_SERVER_VERSIONS="${FRAGAI_SERVER_VERSIONS}"
 EOF

@@ -14,7 +14,7 @@ func cleanHost(host string) string {
 }
 
 func main() {
-	host := os.Getenv("OBOT_OLLAMA_MODEL_PROVIDER_HOST")
+	host := os.Getenv("FRAGAI_OLLAMA_MODEL_PROVIDER_HOST")
 	if host == "" {
 		host = "127.0.0.1:11434"
 	}
